@@ -5,7 +5,7 @@ O projeto demonstra como orquestrar **AI Agents multi-ferramenta**, capazes de d
 
 ---
 
-## 🎯 Objetivo do Projeto
+##  Objetivo do Projeto
 
 Demonstrar, de forma prática e funcional, como o conceito de **MCP** pode ser aplicado no n8n para:
 
@@ -16,7 +16,7 @@ Demonstrar, de forma prática e funcional, como o conceito de **MCP** pode ser a
 
 ---
 
-## 🧠 Conceito Central
+##  Conceito Central
 
 Em vez de hardcodar integrações, o agente:
 
@@ -26,13 +26,13 @@ Em vez de hardcodar integrações, o agente:
 - Executa a ação  
 - Retorna um output estruturado
 
-👉 **O agente decide a ferramenta, não o fluxo.**
+ **O agente decide a ferramenta, não o fluxo.**
 
 ---
 
-## 📂 Fluxo 1 – `mcp testes.json`
+##  Fluxo 1 – `mcp testes.json`
 
-### 🔬 Laboratório MCP (Playground)
+###  Laboratório MCP (Playground)
 
 Esse fluxo funciona como um **ambiente de testes** para integrações MCP no n8n.
 
@@ -55,12 +55,12 @@ Esse fluxo funciona como um **ambiente de testes** para integrações MCP no n8n
 - **Outros**
   - DeepSeek, Discord e integrações adicionais experimentais
 
-📌 **Resumo:**  
+ **Resumo:**  
 Esse fluxo é um **playground multi-ferramentas**, validando como diferentes MCP Servers podem ser consumidos por agentes dentro do n8n.
 
 ---
 
-## 📂 Fluxo 2 – `agente com mcp server.json`
+##  Fluxo 2 – `agente com mcp server.json`
 
 ### 🤖 Assistente Final:  
 **“Assistente Full – Pesquisas Brave e Airbnb”**
@@ -69,7 +69,7 @@ Esse é o fluxo **mais refinado e pronto para uso**, focado em um agente com com
 
 ---
 
-### 🔁 Funcionamento do Fluxo
+###  Funcionamento do Fluxo
 
 1. O usuário envia uma entrada de pesquisa (chat ou workflow).
 2. O fluxo define a query (`setarPesquisa`).
@@ -78,7 +78,7 @@ Esse é o fluxo **mais refinado e pronto para uso**, focado em um agente com com
 
 ---
 
-### 🧠 Lógica do Agente
+###  Lógica do Agente
 
 O prompt do agente define:
 
@@ -91,7 +91,7 @@ O prompt do agente define:
 
 ---
 
-### 🔧 MCP Tools Utilizadas
+###  MCP Tools Utilizadas
 
 **Airbnb**
 - `airbnbListTools`
@@ -103,7 +103,7 @@ O prompt do agente define:
 
 ---
 
-### 📤 Output Estruturado
+###  Output Estruturado
 
 O agente retorna um JSON padronizado:
 
@@ -120,7 +120,7 @@ Persistência em banco
 Geração de relatórios
 Integração com dashboards ou APIs
 
-🧩 Arquitetura Conceitual
+ Arquitetura Conceitual
 [ Usuário ]
      |
      v
@@ -135,7 +135,7 @@ Integração com dashboards ou APIs
      v
 [ Output JSON Estruturado ]
 
-🚀 Por que esse projeto é relevante
+ Por que esse projeto é relevante
 
 Demonstra uso real de MCP, não apenas conceito
 
@@ -146,7 +146,6 @@ Agente decide qual API usar, não o desenvolvedor
 Arquitetura extensível para novos MCP Servers
 
 Integra IA + automação + ferramentas externas
-
 🧠 Conclusão
 Este projeto mostra como MCP + n8n + AI Agents podem ser usados para construir assistentes realmente inteligentes, capazes de:
 Entender intenção
