@@ -114,12 +114,7 @@ O agente retorna um JSON padronizado:
   "item_3": "resultado 3"
 }
 
-Esse formato facilita:
-Consumo por outros fluxos
-Persistência em banco
-Geração de relatórios
-Integração com dashboards ou APIs
-
+---
  Arquitetura Conceitual
 [ Usuário ]
      |
@@ -135,18 +130,9 @@ Integração com dashboards ou APIs
      v
 [ Output JSON Estruturado ]
 
- Por que esse projeto é relevante
+---
 
-Demonstra uso real de MCP, não apenas conceito
-
-Mostra orquestração inteligente de ferramentas
-
-Agente decide qual API usar, não o desenvolvedor
-
-Arquitetura extensível para novos MCP Servers
-
-Integra IA + automação + ferramentas externas
-🧠 Conclusão
+ Conclusão
 Este projeto mostra como MCP + n8n + AI Agents podem ser usados para construir assistentes realmente inteligentes, capazes de:
 Entender intenção
 Escolher ferramentas
