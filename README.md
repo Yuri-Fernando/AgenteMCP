@@ -62,7 +62,7 @@ Esse fluxo é um **playground multi-ferramentas**, validando como diferentes MCP
 
 ##  Fluxo 2 – `agente com mcp server.json`
 
-### 🤖 Assistente Final:  
+###  Assistente Final:  
 **“Assistente Full – Pesquisas Brave e Airbnb”**
 
 Esse é o fluxo **mais refinado e pronto para uso**, focado em um agente com comportamento claro e objetivo.
@@ -102,37 +102,7 @@ O prompt do agente define:
 - `braveExecuteListTools`
 
 ---
-
-###  Output Estruturado
-
-O agente retorna um JSON padronizado:
-
-```json
-{
-  "item_1": "resultado 1",
-  "item_2": "resultado 2",
-  "item_3": "resultado 3"
-}
-
----
- Arquitetura Conceitual
-[ Usuário ]
-     |
-     v
-[ AI Agent ]
-     |
-     |—— decide contexto
-     |
-     +—— Brave MCP ——> Notícias / Web
-     |
-     +—— Airbnb MCP —> Hospedagens
-     |
-     v
-[ Output JSON Estruturado ]
-
----
-
- Conclusão
+Conclusão
 Este projeto mostra como MCP + n8n + AI Agents podem ser usados para construir assistentes realmente inteligentes, capazes de:
 Entender intenção
 Escolher ferramentas
