@@ -102,7 +102,8 @@ O prompt do agente define:
 - `braveExecuteListTools`
 
 ---
-Conclusão
+## Conclusão
+
 Este projeto mostra como MCP + n8n + AI Agents podem ser usados para construir assistentes realmente inteligentes, capazes de:
 Entender intenção
 Escolher ferramentas
