@@ -1,111 +1,592 @@
-# AgenteMCP  
-Aplicação do conceito **MCP (Model Context Protocol)** utilizando **n8n**, com foco em agentes de IA conectados a múltiplos MCP Servers — incluindo **Airbnb**, **Brave Search** e outras ferramentas externas.
+# AgenteMCP
 
-O projeto demonstra como orquestrar **AI Agents multi-ferramenta**, capazes de decidir dinamicamente qual MCP Server utilizar com base na intenção do usuário.
+### MCP · n8n · AI Agents · Tool Orchestration · Automation · SaaS Research
 
----
+## Status
 
-##  Objetivo do Projeto
+🔵 **Pesquisa / P&D — Projeto experimental de pesquisa aplicada**
 
-Demonstrar, de forma prática e funcional, como o conceito de **MCP** pode ser aplicado no n8n para:
+Projeto desenvolvido como parte de uma linha contínua de **Pesquisa e Desenvolvimento em n8n, IA agentiva, automação, SaaS e integração de ferramentas**, explorando a aplicação do **Model Context Protocol (MCP)** em workflows de agentes de IA.
 
-- Criar agentes de IA conectados a múltiplas ferramentas externas  
-- Centralizar contexto, decisão e execução em um único agente  
-- Construir fluxos reutilizáveis, extensíveis e orientados a intenção  
-- Simular um ambiente real de **AI Tooling Orchestration**
+O projeto investiga como agentes podem utilizar múltiplos **MCP Servers** para interpretar a intenção do usuário, selecionar dinamicamente ferramentas e executar ações sem depender de integrações rigidamente definidas no fluxo.
+
+A proposta também faz parte da pesquisa contínua sobre como transformar workflows n8n em **infraestrutura reutilizável para agentes, automação inteligente e futuras soluções SaaS**.
 
 ---
 
-##  Conceito Central
+## Sobre o Projeto
 
-Em vez de hardcodar integrações, o agente:
+O **AgenteMCP** demonstra a integração entre:
 
-- Recebe uma intenção aberta do usuário  
-- Interpreta o contexto  
-- Seleciona dinamicamente o MCP Server adequado  
-- Executa a ação  
-- Retorna um output estruturado
+```text
+Usuário
+   ↓
+n8n
+   ↓
+AI Agent
+   ↓
+Interpretação de intenção
+   ↓
+Seleção de MCP Server
+   ↓
+Execução da ferramenta
+   ↓
+Resultado estruturado
+```
 
- **O agente decide a ferramenta, não o fluxo.**
+O princípio central do projeto é:
 
----
+> **O agente decide a ferramenta, não o fluxo.**
 
-##  Fluxo 1 – `mcp testes.json`
-
-###  Laboratório MCP (Playground)
-
-Esse fluxo funciona como um **ambiente de testes** para integrações MCP no n8n.
-
-### O que ele faz:
-- Cria múltiplos **AI Agents** (todos com `GPT-4o-mini`)
-- Conecta cada agente a diferentes **MCP Servers**
-- Testa listagem de ferramentas (`list tools`)
-- Testa execução real (`execute tools`)
-
-### MCP Servers integrados:
-
-- **Brave Search**
-  - Consulta notícias e informações atualizadas da web
-- **Apify**
-  - Acesso a scrapers e atores para coleta automatizada de dados
-- **Airbnb**
-  - Busca de hospedagens, reviews e dados de acomodações
-- **21st Dev**
-  - Integração com ferramentas voltadas a desenvolvimento/design
-- **Outros**
-  - DeepSeek, Discord e integrações adicionais experimentais
-
- **Resumo:**  
-Esse fluxo é um **playground multi-ferramentas**, validando como diferentes MCP Servers podem ser consumidos por agentes dentro do n8n.
+Em vez de codificar uma integração específica para cada caso, o agente recebe uma intenção aberta, interpreta o contexto e decide qual ferramenta disponível deve ser utilizada.
 
 ---
 
-##  Fluxo 2 – `agente com mcp server.json`
+# Objetivo
 
-###  Assistente Final:  
-**“Assistente Full – Pesquisas Brave e Airbnb”**
+Demonstrar, de forma prática, como MCP pode ser utilizado com n8n para:
 
-Esse é o fluxo **mais refinado e pronto para uso**, focado em um agente com comportamento claro e objetivo.
-
----
-
-###  Funcionamento do Fluxo
-
-1. O usuário envia uma entrada de pesquisa (chat ou workflow).
-2. O fluxo define a query (`setarPesquisa`).
-3. A query é enviada para o **AI Agent (GPT-4o-mini)**.
-4. O agente decide qual MCP Server usar com base no contexto.
+- Conectar agentes de IA a múltiplas ferramentas externas;
+- Centralizar contexto, decisão e execução;
+- Selecionar ferramentas dinamicamente;
+- Construir workflows orientados à intenção;
+- Criar integrações reutilizáveis;
+- Explorar arquiteturas de AI Tooling Orchestration;
+- Investigar aplicações de MCP em automação e SaaS.
 
 ---
 
-###  Lógica do Agente
+# Conceito Central
 
-O prompt do agente define:
+O fluxo tradicional pode ser representado como:
 
-- **Se o tema for internet / notícias:**
-  - Divide o assunto em 3 tópicos
-  - Busca as 3 notícias mais relevantes via **Brave Search**
+```text
+Entrada
+   ↓
+Fluxo pré-definido
+   ↓
+Integração específica
+   ↓
+Resultado
+```
 
-- **Se o tema for hospedagem / viagem:**
-  - Busca as 3 melhores acomodações via **Airbnb**
+No modelo explorado pelo AgenteMCP:
+
+```text
+Intenção do usuário
+        ↓
+    AI Agent
+        ↓
+Interpretação do contexto
+        ↓
+Escolha da ferramenta
+        ↓
+MCP Server
+        ↓
+Execução
+        ↓
+Resultado
+```
+
+Essa abordagem permite que a lógica de seleção da ferramenta fique concentrada no agente.
 
 ---
 
-###  MCP Tools Utilizadas
+# Arquitetura
 
-**Airbnb**
-- `airbnbListTools`
-- `airbnbExecuteTools`
-
-**Brave Search**
-- `braveSearchListTools`
-- `braveExecuteListTools`
+```text
+                         USER
+                           │
+                           ▼
+                     ┌───────────┐
+                     │    n8n    │
+                     └─────┬─────┘
+                           │
+                           ▼
+                    ┌─────────────┐
+                    │  AI Agent   │
+                    │ GPT-4o-mini │
+                    └──────┬──────┘
+                           │
+                 Intent / Context
+                           │
+          ┌────────────────┼────────────────┐
+          ▼                ▼                ▼
+   ┌────────────┐   ┌────────────┐   ┌────────────┐
+   │   Brave    │   │   Airbnb   │   │   Apify    │
+   │ Search MCP │   │   MCP      │   │   MCP      │
+   └────────────┘   └────────────┘   └────────────┘
+          │                │                │
+          └────────────────┼────────────────┘
+                           ▼
+                    Tool Execution
+                           ↓
+                    Structured Output
+```
 
 ---
-## Conclusão
 
-Este projeto mostra como MCP + n8n + AI Agents podem ser usados para construir assistentes realmente inteligentes, capazes de:
-Entender intenção
-Escolher ferramentas
-Executar ações
-Retornar dados estruturados
+# Fluxos Implementados
+
+O projeto possui dois workflows principais.
+
+---
+
+# Fluxo 1 — `mcp testes.json`
+
+### Laboratório MCP / Playground
+
+Este workflow funciona como um ambiente de experimentação para testar diferentes integrações MCP dentro do n8n.
+
+## Objetivos
+
+- Criar múltiplos AI Agents;
+- Conectar agentes a diferentes MCP Servers;
+- Testar descoberta de ferramentas;
+- Testar execução de ferramentas;
+- Comparar diferentes integrações.
+
+Todos os agentes utilizam:
+
+```text
+GPT-4o-mini
+```
+
+---
+
+# MCP Servers Integrados
+
+## Brave Search
+
+Utilizado para:
+
+- Pesquisa na web;
+- Notícias;
+- Informações atualizadas.
+
+Ferramentas:
+
+```text
+braveSearchListTools
+braveExecuteListTools
+```
+
+---
+
+## Apify
+
+Utilizado para acesso a:
+
+- Scrapers;
+- Actors;
+- Coleta automatizada de informações.
+
+---
+
+## Airbnb
+
+Utilizado para:
+
+- Busca de acomodações;
+- Informações sobre hospedagens;
+- Reviews;
+- Dados relacionados a viagens.
+
+Ferramentas:
+
+```text
+airbnbListTools
+airbnbExecuteTools
+```
+
+---
+
+## 21st Dev
+
+Integração experimental com ferramentas relacionadas a:
+
+- Desenvolvimento;
+- Design;
+- Recursos auxiliares para criação de aplicações.
+
+---
+
+## Outras Integrações
+
+O playground também contempla integrações experimentais envolvendo:
+
+- DeepSeek;
+- Discord;
+- Outras ferramentas MCP em avaliação.
+
+---
+
+# Fluxo 2 — `agente com mcp server.json`
+
+### Assistente Full — Pesquisas Brave e Airbnb
+
+Esse workflow representa uma versão mais refinada do experimento, concentrada em um agente capaz de selecionar entre ferramentas de pesquisa e hospedagem.
+
+---
+
+# Funcionamento
+
+```text
+Usuário
+   ↓
+Entrada de pesquisa
+   ↓
+setarPesquisa
+   ↓
+AI Agent
+   ↓
+Interpretação da intenção
+   ↓
+Seleção do MCP Server
+   ↓
+Execução da ferramenta
+   ↓
+Resposta
+```
+
+---
+
+# Lógica do Agente
+
+O agente recebe uma solicitação aberta e decide qual ferramenta utilizar de acordo com o contexto.
+
+## Pesquisa na Internet
+
+Quando o assunto está relacionado a:
+
+- Internet;
+- Notícias;
+- Informações recentes;
+
+o agente utiliza:
+
+```text
+Brave Search
+```
+
+A lógica foi estruturada para dividir o assunto em tópicos e buscar as informações relevantes.
+
+---
+
+## Hospedagem e Viagens
+
+Quando o contexto envolve:
+
+- Hospedagem;
+- Viagens;
+- Acomodações;
+
+o agente utiliza:
+
+```text
+Airbnb
+```
+
+A lógica busca as acomodações relevantes para a solicitação.
+
+---
+
+# MCP Tools
+
+## Airbnb
+
+```text
+airbnbListTools
+airbnbExecuteTools
+```
+
+## Brave Search
+
+```text
+braveSearchListTools
+braveExecuteListTools
+```
+
+---
+
+# Funcionalidades
+
+- Integração do MCP com n8n;
+- AI Agents conectados a múltiplas ferramentas;
+- Descoberta dinâmica de tools;
+- Execução de tools;
+- Seleção de ferramentas baseada em intenção;
+- Integração com Brave Search;
+- Integração com Airbnb;
+- Integração experimental com Apify;
+- Playground para avaliação de MCP Servers;
+- Arquitetura orientada a ferramentas;
+- Separação entre agente e implementação das integrações.
+
+---
+
+# Pipeline de Tool Orchestration
+
+```text
+User Intent
+    ↓
+Context Interpretation
+    ↓
+Tool Discovery
+    ↓
+Tool Selection
+    ↓
+MCP Server
+    ↓
+Tool Execution
+    ↓
+Result Processing
+    ↓
+Final Answer
+```
+
+A proposta é transformar a seleção de ferramentas em uma decisão realizada pelo agente.
+
+---
+
+# Tecnologias Utilizadas
+
+| Categoria | Tecnologias |
+|---|---|
+| Orquestração | **n8n** |
+| Agent | **AI Agent** |
+| LLM | **GPT-4o-mini** |
+| Protocol | **MCP — Model Context Protocol** |
+| Search | **Brave Search** |
+| Travel / Hospitality | **Airbnb MCP** |
+| Scraping | **Apify** |
+| APIs / Tools | MCP Servers |
+| Automação | Webhooks / n8n Workflows |
+
+---
+
+# Casos de Uso
+
+## Pesquisa Inteligente
+
+Permitir que o usuário faça uma pergunta aberta e o agente selecione automaticamente uma ferramenta de busca.
+
+## Travel Assistant
+
+Utilizar agentes conectados a ferramentas de hospedagem para responder consultas relacionadas a viagens.
+
+## Tool Discovery
+
+Experimentar mecanismos para descoberta de ferramentas disponíveis dentro de um ecossistema MCP.
+
+## AI Automation
+
+Integrar múltiplos serviços em workflows orientados à intenção.
+
+## SaaS
+
+A arquitetura pode servir como base experimental para futuros produtos SaaS baseados em:
+
+- AI Agents;
+- Tool orchestration;
+- MCP;
+- Automação;
+- Busca inteligente;
+- Integrações externas.
+
+---
+
+# Pesquisa em n8n, MCP e SaaS
+
+Este projeto faz parte de uma linha contínua de **Pesquisa e Desenvolvimento em automação inteligente**, especialmente voltada a:
+
+```text
+n8n
+ +
+MCP
+ +
+AI Agents
+ +
+Tool Orchestration
+ +
+SaaS
+ +
+Automation
+```
+
+A investigação busca entender como o MCP pode funcionar como uma camada padronizada para conectar agentes de IA a múltiplas capacidades externas.
+
+A intenção é evoluir de:
+
+```text
+Workflow + Integração Hardcoded
+```
+
+para:
+
+```text
+Agent
+  ↓
+Context
+  ↓
+Tool Discovery
+  ↓
+Tool Selection
+  ↓
+Execution
+```
+
+Esse modelo permite criar componentes mais reutilizáveis e independentes de uma única integração.
+
+---
+
+# O que este projeto demonstra
+
+- Integração de MCP com n8n;
+- Desenvolvimento de AI Agents;
+- Tool Orchestration;
+- Tool Discovery;
+- Seleção dinâmica de ferramentas;
+- Integração com APIs externas;
+- Engenharia de workflows;
+- Arquitetura orientada a intenção;
+- Automação no-code / low-code;
+- Experimentação com agentes multi-ferramenta;
+- Pesquisa aplicada em Agentic AI;
+- Exploração de arquitetura para SaaS.
+
+---
+
+# Estrutura Conceitual
+
+```text
+                    ┌────────────────────┐
+                    │    AI Agent        │
+                    │    GPT-4o-mini     │
+                    └─────────┬──────────┘
+                              │
+                       User Intent
+                              │
+                              ▼
+                    ┌────────────────────┐
+                    │  Tool Discovery    │
+                    └─────────┬──────────┘
+                              │
+                 ┌────────────┼────────────┐
+                 ▼            ▼            ▼
+              Airbnb        Brave        Apify
+                MCP          MCP           MCP
+                 │            │            │
+                 └────────────┼────────────┘
+                              ▼
+                       Tool Execution
+                              ↓
+                       Agent Response
+```
+
+---
+
+# Como Executar
+
+## Requisitos
+
+- Instância do n8n;
+- Credenciais do provedor LLM;
+- MCP Servers configurados;
+- Credenciais específicas das ferramentas que exigirem autenticação.
+
+## Importar o playground
+
+Importe o workflow:
+
+```text
+mcp testes.json
+```
+
+Depois configure os MCP Servers e credenciais correspondentes.
+
+---
+
+## Importar o assistente
+
+Importe:
+
+```text
+agente com mcp server.json
+```
+
+Configure as credenciais necessárias para:
+
+```text
+OpenAI
+Brave Search
+Airbnb
+```
+
+Ative o workflow e envie uma consulta para o agente.
+
+---
+
+# Limitações
+
+- O projeto depende da disponibilidade dos MCP Servers utilizados;
+- Algumas ferramentas podem exigir autenticação própria;
+- O resultado depende da capacidade do agente de interpretar corretamente a intenção;
+- Integrações externas podem alterar suas APIs ou ferramentas disponíveis;
+- O projeto é experimental e não representa uma plataforma comercial SaaS completa;
+- Nem todos os MCP Servers do playground precisam estar ativos simultaneamente;
+- Alguns componentes são exploratórios e podem evoluir conforme novas ferramentas sejam avaliadas.
+
+---
+
+# Melhorias Futuras
+
+- Registro centralizado de MCP Servers;
+- Tool Registry próprio;
+- Discovery automático de novos MCP Servers;
+- Roteamento inteligente entre múltiplos agentes;
+- Memória persistente;
+- Observabilidade;
+- Avaliação automática das ferramentas escolhidas;
+- Scoring de ferramentas;
+- Fallback automático entre MCP Servers;
+- Integração com novos provedores;
+- API própria;
+- Interface web;
+- Multi-tenant;
+- Transformação em infraestrutura SaaS;
+- Integração com outros workflows n8n;
+- Agent-to-Agent orchestration.
+
+---
+
+# Status Final
+
+🔵 **Pesquisa / P&D — Projeto experimental de pesquisa aplicada**
+
+O projeto possui os principais experimentos implementados, incluindo:
+
+- ✅ MCP integrado ao n8n;
+- ✅ AI Agents;
+- ✅ Múltiplos MCP Servers;
+- ✅ Tool Discovery;
+- ✅ Tool Execution;
+- ✅ Seleção baseada em intenção;
+- ✅ Brave Search;
+- ✅ Airbnb;
+- ✅ Apify;
+- ✅ Playground multi-ferramenta;
+- ✅ Workflow refinado de pesquisa;
+- ✅ Arquitetura orientada a Tool Orchestration.
+
+O projeto permanece como parte da linha contínua de pesquisa em **n8n, MCP, Agentic AI, automação e SaaS**, servindo como laboratório para experimentação e desenvolvimento de novas arquiteturas de agentes.
+
+---
+
+# Autor
+
+**Yuri Fernando Dubbern**
+
+AI/ML Engineer · Generative AI · Agentic AI · n8n · MCP · Intelligent Automation · SaaS
+
+[LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
