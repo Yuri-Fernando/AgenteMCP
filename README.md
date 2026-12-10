@@ -20,20 +20,16 @@ A proposta também faz parte da pesquisa contínua sobre como transformar workfl
 
 O **AgenteMCP** demonstra a integração entre:
 
-```text
-Usuário
-   ↓
-n8n
-   ↓
-AI Agent
-   ↓
-Interpretação de intenção
-   ↓
-Seleção de MCP Server
-   ↓
-Execução da ferramenta
-   ↓
-Resultado estruturado
+```mermaid
+flowchart TB
+    n1["Usuário"]
+    n2["n8n"]
+    n3["AI Agent"]
+    n4["Interpretação de intenção"]
+    n5["Seleção de MCP Server"]
+    n6["Execução da ferramenta"]
+    n7["Resultado estruturado"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7
 ```
 
 O princípio central do projeto é:
@@ -62,32 +58,27 @@ Demonstrar, de forma prática, como MCP pode ser utilizado com n8n para:
 
 O fluxo tradicional pode ser representado como:
 
-```text
-Entrada
-   ↓
-Fluxo pré-definido
-   ↓
-Integração específica
-   ↓
-Resultado
+```mermaid
+flowchart LR
+    n1["Entrada"]
+    n2["Fluxo pré-definido"]
+    n3["Integração específica"]
+    n4["Resultado"]
+    n1 --> n2 --> n3 --> n4
 ```
 
 No modelo explorado pelo AgenteMCP:
 
-```text
-Intenção do usuário
-        ↓
-    AI Agent
-        ↓
-Interpretação do contexto
-        ↓
-Escolha da ferramenta
-        ↓
-MCP Server
-        ↓
-Execução
-        ↓
-Resultado
+```mermaid
+flowchart TB
+    n1["Intenção do usuário"]
+    n2["AI Agent"]
+    n3["Interpretação do contexto"]
+    n4["Escolha da ferramenta"]
+    n5["MCP Server"]
+    n6["Execução"]
+    n7["Resultado"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7
 ```
 
 Essa abordagem permite que a lógica de seleção da ferramenta fique concentrada no agente.
@@ -96,34 +87,22 @@ Essa abordagem permite que a lógica de seleção da ferramenta fique concentrad
 
 ## 🏗️ Arquitetura
 
-```text
-                         USER
-                           │
-                           ▼
-                     ┌───────────┐
-                     │    n8n    │
-                     └─────┬─────┘
-                           │
-                           ▼
-                    ┌─────────────┐
-                    │  AI Agent   │
-                    │ GPT-4o-mini │
-                    └──────┬──────┘
-                           │
-                 Intent / Context
-                           │
-          ┌────────────────┼────────────────┐
-          ▼                ▼                ▼
-   ┌────────────┐   ┌────────────┐   ┌────────────┐
-   │   Brave    │   │   Airbnb   │   │   Apify    │
-   │ Search MCP │   │   MCP      │   │   MCP      │
-   └────────────┘   └────────────┘   └────────────┘
-          │                │                │
-          └────────────────┼────────────────┘
-                           ▼
-                    Tool Execution
-                           ↓
-                    Structured Output
+```mermaid
+flowchart TB
+    user["Usuário"] --> n8n["n8n"]
+    n8n --> agent["AI Agent<br/>GPT-4o-mini"]
+    subgraph mcp["MCP Servers"]
+        brave["Brave Search MCP"]
+        airbnb["Airbnb MCP"]
+        apify["Apify MCP"]
+    end
+    agent -->|"Intent / Context"| brave
+    agent -->|"Intent / Context"| airbnb
+    agent -->|"Intent / Context"| apify
+    brave --> exec["Tool Execution"]
+    airbnb --> exec
+    apify --> exec
+    exec --> out["Structured Output"]
 ```
 
 ---
@@ -233,22 +212,17 @@ Esse workflow representa uma versão mais refinada do experimento, concentrada e
 
 ## ⚙️ Funcionamento
 
-```text
-Usuário
-   ↓
-Entrada de pesquisa
-   ↓
-setarPesquisa
-   ↓
-AI Agent
-   ↓
-Interpretação da intenção
-   ↓
-Seleção do MCP Server
-   ↓
-Execução da ferramenta
-   ↓
-Resposta
+```mermaid
+flowchart TB
+    n1["Usuário"]
+    n2["Entrada de pesquisa"]
+    n3["setarPesquisa"]
+    n4["AI Agent"]
+    n5["Interpretação da intenção"]
+    n6["Seleção do MCP Server"]
+    n7["Execução da ferramenta"]
+    n8["Resposta"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8
 ```
 
 ---
@@ -329,22 +303,17 @@ braveExecuteListTools
 
 ## Pipeline de Tool Orchestration
 
-```text
-User Intent
-    ↓
-Context Interpretation
-    ↓
-Tool Discovery
-    ↓
-Tool Selection
-    ↓
-MCP Server
-    ↓
-Tool Execution
-    ↓
-Result Processing
-    ↓
-Final Answer
+```mermaid
+flowchart TB
+    n1["User Intent"]
+    n2["Context Interpretation"]
+    n3["Tool Discovery"]
+    n4["Tool Selection"]
+    n5["MCP Server"]
+    n6["Tool Execution"]
+    n7["Result Processing"]
+    n8["Final Answer"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8
 ```
 
 A proposta é transformar a seleção de ferramentas em uma decisão realizada pelo agente.
@@ -369,8 +338,8 @@ A proposta é transformar a seleção de ferramentas em uma decisão realizada p
 
 ## 🖼️ Evidências
 
-<p align="center"><a href="sad.png"><img src="sad.png" width="720" alt="Execução no chat do n8n: resultados do Airbnb e notícias via Brave Search, com o agente e as ferramentas MCP no editor"></a><br><sub>Execução no chat do n8n: resultados do Airbnb e notícias via Brave Search, com o agente e as ferramentas MCP no editor</sub></p>
-<p align="center"><a href="foto%20config%20tools.png"><img src="foto%20config%20tools.png" width="720" alt="Configuração das ferramentas MCP no n8n"></a><br><sub>Configuração das ferramentas MCP no n8n</sub></p>
+<p align="center"><a href="sad.png"><img src="sad.png" width="100%" alt="Execução no chat do n8n: resultados do Airbnb e notícias via Brave Search, com o agente e as ferramentas MCP no editor"></a><br><sub>Execução no chat do n8n: resultados do Airbnb e notícias via Brave Search, com o agente e as ferramentas MCP no editor</sub></p>
+<p align="center"><a href="foto%20config%20tools.png"><img src="foto%20config%20tools.png" width="100%" alt="Configuração das ferramentas MCP no n8n"></a><br><sub>Configuração das ferramentas MCP no n8n</sub></p>
 
 ---
 
@@ -450,16 +419,14 @@ Workflow + Integração Hardcoded
 
 para:
 
-```text
-Agent
-  ↓
-Context
-  ↓
-Tool Discovery
-  ↓
-Tool Selection
-  ↓
-Execution
+```mermaid
+flowchart LR
+    n1["Agent"]
+    n2["Context"]
+    n3["Tool Discovery"]
+    n4["Tool Selection"]
+    n5["Execution"]
+    n1 --> n2 --> n3 --> n4 --> n5
 ```
 
 Esse modelo permite criar componentes mais reutilizáveis e independentes de uma única integração.
@@ -554,29 +521,21 @@ AgenteMCP/
 
 Estrutura conceitual do agente:
 
-```text
-                    ┌────────────────────┐
-                    │    AI Agent        │
-                    │    GPT-4o-mini     │
-                    └─────────┬──────────┘
-                              │
-                       User Intent
-                              │
-                              ▼
-                    ┌────────────────────┐
-                    │  Tool Discovery    │
-                    └─────────┬──────────┘
-                              │
-                 ┌────────────┼────────────┐
-                 ▼            ▼            ▼
-              Airbnb        Brave        Apify
-                MCP          MCP           MCP
-                 │            │            │
-                 └────────────┼────────────┘
-                              ▼
-                       Tool Execution
-                              ↓
-                       Agent Response
+```mermaid
+flowchart TB
+    agent["AI Agent<br/>GPT-4o-mini"] -->|"User Intent"| disc["Tool Discovery"]
+    subgraph mcp["MCP Servers"]
+        airbnb["Airbnb MCP"]
+        brave["Brave MCP"]
+        apify["Apify MCP"]
+    end
+    disc --> airbnb
+    disc --> brave
+    disc --> apify
+    airbnb --> exec["Tool Execution"]
+    brave --> exec
+    apify --> exec
+    exec --> resp["Agent Response"]
 ```
 
 ---
