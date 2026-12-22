@@ -22,14 +22,17 @@ O **AgenteMCP** demonstra a integração entre:
 
 ```mermaid
 flowchart TB
-    n1["Usuário"]
-    n2["n8n"]
-    n3["AI Agent"]
-    n4["Interpretação de intenção"]
-    n5["Seleção de MCP Server"]
-    n6["Execução da ferramenta"]
-    n7["Resultado estruturado"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7
+    subgraph R1[" "]
+        direction LR
+        n1["Usuário"] --> n2["n8n"] --> n3["AI Agent"] --> n4["Interpretação de intenção"]
+    end
+    subgraph R2[" "]
+        direction LR
+        n5["Seleção de MCP Server"] --> n6["Execução da ferramenta"] --> n7["Resultado estruturado"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 O princípio central do projeto é:
@@ -71,14 +74,17 @@ No modelo explorado pelo AgenteMCP:
 
 ```mermaid
 flowchart TB
-    n1["Intenção do usuário"]
-    n2["AI Agent"]
-    n3["Interpretação do contexto"]
-    n4["Escolha da ferramenta"]
-    n5["MCP Server"]
-    n6["Execução"]
-    n7["Resultado"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7
+    subgraph R1[" "]
+        direction LR
+        n1["Intenção do usuário"] --> n2["AI Agent"] --> n3["Interpretação do contexto"] --> n4["Escolha da ferramenta"]
+    end
+    subgraph R2[" "]
+        direction LR
+        n5["MCP Server"] --> n6["Execução"] --> n7["Resultado"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 Essa abordagem permite que a lógica de seleção da ferramenta fique concentrada no agente.
@@ -92,16 +98,14 @@ flowchart TB
     user["Usuário"] --> n8n["n8n"]
     n8n --> agent["AI Agent<br/>GPT-4o-mini"]
     subgraph mcp["MCP Servers"]
+        direction LR
         brave["Brave Search MCP"]
         airbnb["Airbnb MCP"]
         apify["Apify MCP"]
     end
-    agent -->|"Intent / Context"| brave
-    agent -->|"Intent / Context"| airbnb
-    agent -->|"Intent / Context"| apify
+    agent -->|"Intent / Context"| mcp
     brave --> exec["Tool Execution"]
-    airbnb --> exec
-    apify --> exec
+    mcp --> exec
     exec --> out["Structured Output"]
 ```
 
@@ -214,15 +218,17 @@ Esse workflow representa uma versão mais refinada do experimento, concentrada e
 
 ```mermaid
 flowchart TB
-    n1["Usuário"]
-    n2["Entrada de pesquisa"]
-    n3["setarPesquisa"]
-    n4["AI Agent"]
-    n5["Interpretação da intenção"]
-    n6["Seleção do MCP Server"]
-    n7["Execução da ferramenta"]
-    n8["Resposta"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8
+    subgraph R1[" "]
+        direction LR
+        n1["Usuário"] --> n2["Entrada de pesquisa"] --> n3["setarPesquisa"] --> n4["AI Agent"]
+    end
+    subgraph R2[" "]
+        direction LR
+        n5["Interpretação da intenção"] --> n6["Seleção do MCP Server"] --> n7["Execução da ferramenta"] --> n8["Resposta"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 ---
@@ -305,15 +311,17 @@ braveExecuteListTools
 
 ```mermaid
 flowchart TB
-    n1["User Intent"]
-    n2["Context Interpretation"]
-    n3["Tool Discovery"]
-    n4["Tool Selection"]
-    n5["MCP Server"]
-    n6["Tool Execution"]
-    n7["Result Processing"]
-    n8["Final Answer"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8
+    subgraph R1[" "]
+        direction LR
+        n1["User Intent"] --> n2["Context Interpretation"] --> n3["Tool Discovery"] --> n4["Tool Selection"]
+    end
+    subgraph R2[" "]
+        direction LR
+        n5["MCP Server"] --> n6["Tool Execution"] --> n7["Result Processing"] --> n8["Final Answer"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 A proposta é transformar a seleção de ferramentas em uma decisão realizada pelo agente.
@@ -516,25 +524,23 @@ AgenteMCP/
 ├── prompt agente.rtf           # prompt do agente
 ├── foto config tools.png       # captura da configuração das ferramentas
 ├── sad.png                     # captura de execução no chat do n8n
-└── README.md
+└── LICENSE · README.md
 ```
+
+Não versionado: credenciais do n8n, OpenAI, Brave Search, Apify e demais servidores MCP — os workflows referenciam credenciais pelo nome, sem valores.
 
 Estrutura conceitual do agente:
 
 ```mermaid
-flowchart TB
+flowchart LR
     agent["AI Agent<br/>GPT-4o-mini"] -->|"User Intent"| disc["Tool Discovery"]
     subgraph mcp["MCP Servers"]
         airbnb["Airbnb MCP"]
         brave["Brave MCP"]
         apify["Apify MCP"]
     end
-    disc --> airbnb
-    disc --> brave
-    disc --> apify
-    airbnb --> exec["Tool Execution"]
-    brave --> exec
-    apify --> exec
+    disc --> mcp
+    mcp --> exec["Tool Execution"]
     exec --> resp["Agent Response"]
 ```
 
