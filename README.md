@@ -95,18 +95,20 @@ Essa abordagem permite que a lógica de seleção da ferramenta fique concentrad
 
 ```mermaid
 flowchart TB
-    user["Usuário"] --> n8n["n8n"]
-    n8n --> agent["AI Agent<br/>GPT-4o-mini"]
+    subgraph R1["Entrada"]
+        direction LR
+        user["Usuário"] --> n8n["n8n"] --> agent["AI Agent<br/>GPT-4o-mini"]
+    end
     subgraph mcp["MCP Servers"]
         direction LR
-        brave["Brave Search MCP"]
-        airbnb["Airbnb MCP"]
-        apify["Apify MCP"]
+        brave["Brave Search MCP"] ~~~ airbnb["Airbnb MCP"] ~~~ apify["Apify MCP"]
     end
-    agent -->|"Intent / Context"| mcp
-    brave --> exec["Tool Execution"]
-    mcp --> exec
-    exec --> out["Structured Output"]
+    subgraph R3["Saída"]
+        direction LR
+        exec["Tool Execution"] --> out["Structured Output"]
+    end
+    R1 -->|"Intent / Context"| mcp
+    mcp --> R3
 ```
 
 ---
